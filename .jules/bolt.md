@@ -1,0 +1,3 @@
+## 2024-07-08 - Compiling Regex inside data objects accessed during UI rendering
+**Learning:** `Regex` objects compiled within data objects (`RadioStation.getDisplayFrequency()`) that are called during frequent interactions (like slider drags calculating nearest frequencies or `LazyColumn` scrolling) can cause significant CPU overhead and UI jank because the regex is recompiled hundreds of times per second.
+**Action:** Always extract `Regex` objects to a `companion object` or top-level variable so they are compiled exactly once, especially if they are accessed within hot paths like Compose rendering or gesture handling.

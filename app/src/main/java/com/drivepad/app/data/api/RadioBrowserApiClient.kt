@@ -105,8 +105,11 @@ data class RadioStation(
     /** Extract a simulated FM frequency from the station name, or generate one */
     fun getDisplayFrequency(): String {
         // Try to extract a real frequency from the name (e.g., "98.8 FM", "Hitz FM 98.8")
-        val freqRegex = Regex("""(\d{2,3}\.\d{1,2})""")
         val match = freqRegex.find(name)
         return match?.groupValues?.get(1) ?: ""
+    }
+
+    companion object {
+        private val freqRegex = Regex("""(\d{2,3}\.\d{1,2})""")
     }
 }

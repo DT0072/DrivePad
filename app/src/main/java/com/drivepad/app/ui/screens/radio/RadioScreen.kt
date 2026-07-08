@@ -380,7 +380,10 @@ fun RadioScreen(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(DriveDimens.spacingXs)
             ) {
-                itemsIndexed(stations) { index, station ->
+                itemsIndexed(
+                    items = stations,
+                    key = { _, station -> station.stationUuid }
+                ) { index, station ->
                     val isActive = station.stationUuid == currentStation?.stationUuid
                     GlassCard(
                         modifier = Modifier.fillMaxWidth(),

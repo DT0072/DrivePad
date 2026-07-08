@@ -351,7 +351,10 @@ private fun SearchPane(
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f)) {
-                itemsIndexed(searchResults) { index, result ->
+                itemsIndexed(
+                    items = searchResults,
+                    key = { _, result -> "${result.latitude}_${result.longitude}_${result.label}" }
+                ) { index, result ->
                     SearchResultCard(
                         index = index,
                         result = result,
