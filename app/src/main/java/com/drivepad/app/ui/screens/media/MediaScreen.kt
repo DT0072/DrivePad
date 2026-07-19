@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -330,7 +331,8 @@ fun MediaScreen(
                         modifier = Modifier
                             .size(120.dp)
                             .then(
-                                if (isPlaying) Modifier.rotate(discRotation) else Modifier
+                                // Use graphicsLayer to avoid recomposition on every animation frame
+                                if (isPlaying) Modifier.graphicsLayer { rotationZ = discRotation } else Modifier
                             )
                     )
                 }
